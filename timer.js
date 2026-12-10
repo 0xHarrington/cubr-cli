@@ -1,5 +1,5 @@
 import React, {Component} from 'react'
-import blessed from 'neo-blessed'
+import blessed from 'blessed'
 import { createBlessedRenderer } from 'react-blessed'
 const render = createBlessedRenderer(blessed);
 
