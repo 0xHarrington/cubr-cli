@@ -1,7 +1,6 @@
 import React, {Component} from 'react'
 import blessed from 'neo-blessed'
 import { createBlessedRenderer } from 'react-blessed'
-import Cube from 'cubejs'
 const render = createBlessedRenderer(blessed);
 
 /**
@@ -83,7 +82,6 @@ class Dashboard extends Component {
 
   componentDidMount() {
     this.props.addKeypressListener('space', this.handleSpacebar);
-    // Cube.scramble(alg => this.setState({ scramble: alg }));
   }
 
   render() {
