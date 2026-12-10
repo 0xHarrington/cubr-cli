@@ -1,6 +1,7 @@
 import React, {Component} from 'react'
 import blessed from 'blessed'
-import { createBlessedRenderer } from 'react-blessed'
+import reactBlessed from 'react-blessed'
+const { createBlessedRenderer } = reactBlessed;
 const render = createBlessedRenderer(blessed);
 
 /**

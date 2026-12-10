@@ -2,29 +2,35 @@
   "name": "cubr-cli",
   "version": "1.0.0",
   "description": "Command-Line Cube Timer",
-  "main": "index.js",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "start": "node index timer.js",
-    "demo": "node index dashboard.js"
+    "build": "esbuild src/timer.jsx src/dashboard.jsx --bundle --platform=node --format=esm --packages=external --target=node22 --outdir=dist",
+    "prestart": "npm run build",
+    "start": "node dist/timer.js",
+    "predemo": "npm run build",
+    "demo": "node dist/dashboard.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MattAHarrington/cubr-cli.git"
+    "url": "git+https://github.com/0xHarrington/cubr-cli.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/MattAHarrington/cubr-cli/issues"
+    "url": "https://github.com/0xHarrington/cubr-cli/issues"
   },
-  "homepage": "https://github.com/MattAHarrington/cubr-cli#readme",
+  "homepage": "https://github.com/0xHarrington/cubr-cli#readme",
   "dependencies": {
-    "@babel/core": "^7.10.5",
-    "@babel/preset-env": "^7.10.4",
-    "@babel/preset-react": "^7.10.4",
-    "@babel/register": "^7.10.5",
     "blessed": "^0.1.81",
     "react": "^17.0.2",
     "react-blessed": "^0.7.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
