@@ -9,7 +9,7 @@ const KEYS = {
   space: ' ',
   q: 'q',
   escape: '\x1b',
-  'C-c': '\x03'
+  'C-c': '\x03',
 }
 
 /**
@@ -33,29 +33,41 @@ function mount() {
     input,
     output,
     terminal: 'xterm-256color',
-    quit: () => { quitCalls++ }
+    quit: () => {
+      quitCalls++
+    },
   })
 
   const all = []
-  const collect = (el) => { all.push(el); el.children.forEach(collect) }
+  const collect = (el) => {
+    all.push(el)
+    el.children.forEach(collect)
+  }
   collect(screen)
 
   const byLabel = (type, label) =>
     all.filter((el) => el.type === type && el.options.label === label)
 
   const textOf = (el) =>
-    el.children.filter((c) => c.type === 'text').map((c) => c.getContent()).join('')
+    el.children
+      .filter((c) => c.type === 'text')
+      .map((c) => c.getContent())
+      .join('')
 
   const app = {
     screen,
-    get quitCalls() { return quitCalls },
+    get quitCalls() {
+      return quitCalls
+    },
     timerBox: () => byLabel('bigtext', 'Timer')[0],
     listBox: () => byLabel('list', 'Times')[0],
     scrambleBox: () => byLabel('box', 'Times')[0],
     timerText: () => textOf(app.timerBox()),
     scrambleText: () => textOf(app.scrambleBox()),
     listItems: () => [...app.listBox().ritems],
-    press(name) { input.write(KEYS[name]) },
+    press(name) {
+      input.write(KEYS[name])
+    },
     async waitFor(predicate, what, timeoutMs = 2000) {
       const deadline = Date.now() + timeoutMs
       while (Date.now() < deadline) {
@@ -76,7 +88,7 @@ function mount() {
         await app.waitFor(() => !app.timerText().includes('"isTiming":true'), 'timer to stop')
       }
       screen.destroy()
-    }
+    },
   }
   return app
 }

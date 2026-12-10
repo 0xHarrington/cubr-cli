@@ -24,8 +24,9 @@ function mulberry32(seed) {
  * kept verbatim except that the RNG is a parameter (it was Math.random).
  */
 function originalGenerateScramble(r) {
-  let ret = '';
-  let c, b, j, m;
+  let ret = ''
+  let c, b, j, m
+  // prettier-ignore
   for(c=b=j=25; j; c+b-5|c-m&&b-m?ret+=("URFBLD"[j--,c=b,b=m]+" 2'"[0|r()*3]+" "):0)
     m=0 | r()*6
   return ret
@@ -79,7 +80,7 @@ test('scrambles have 25 well-formed moves and obey the face rules', () => {
       const isOppositePair = faces[i - 2] + faces[i - 1] === 5
       assert.ok(
         !(isOppositePair && faces[i] === faces[i - 2]),
-        `seed ${seed}: X, opposite-of-X, X at ${i}`
+        `seed ${seed}: X, opposite-of-X, X at ${i}`,
       )
     }
   }

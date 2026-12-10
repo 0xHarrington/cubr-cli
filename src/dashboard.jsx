@@ -1,5 +1,5 @@
-import React, {Component} from 'react';
-import blessed from 'blessed';
+import React, { Component } from 'react'
+import blessed from 'blessed'
 import { render } from 'react-blessed'
 
 /**
@@ -8,15 +8,15 @@ import { render } from 'react-blessed'
 const stylesheet = {
   bordered: {
     border: {
-      type: 'line'
+      type: 'line',
     },
     style: {
       border: {
-        fg: 'blue'
-      }
-    }
-  }
-};
+        fg: 'blue',
+      },
+    },
+  },
+}
 
 /**
  * Top level component.
@@ -32,7 +32,7 @@ class Dashboard extends Component {
         <Progress />
         <Stats />
       </element>
-    );
+    )
   }
 }
 
@@ -42,14 +42,10 @@ class Dashboard extends Component {
 class Log extends Component {
   render() {
     return (
-      <box label="Log"
-           class={stylesheet.bordered}
-           width="60%"
-           height="70%"
-           draggable={true}>
+      <box label="Log" class={stylesheet.bordered} width="60%" height="70%" draggable={true}>
         {'Hello'}, {0}, {'World'}
       </box>
-    );
+    )
   }
 }
 
@@ -59,13 +55,10 @@ class Log extends Component {
 class Request extends Component {
   render() {
     return (
-      <box label="Request"
-           class={stylesheet.bordered}
-           top="70%"
-           width="30%">
+      <box label="Request" class={stylesheet.bordered} top="70%" width="30%">
         {0}
       </box>
-    );
+    )
   }
 }
 
@@ -74,11 +67,7 @@ class Request extends Component {
  */
 class Response extends Component {
   render() {
-    return <box label="Response"
-                class={stylesheet.bordered}
-                top="70%"
-                left="30%"
-                width="30%" />;
+    return <box label="Response" class={stylesheet.bordered} top="70%" left="30%" width="30%" />
   }
 }
 
@@ -87,11 +76,7 @@ class Response extends Component {
  */
 class Jobs extends Component {
   render() {
-    return <box label="Jobs"
-                class={stylesheet.bordered}
-                left="60%"
-                width="40%"
-                height="60%" />;
+    return <box label="Jobs" class={stylesheet.bordered} left="60%" width="40%" height="60%" />
   }
 }
 
@@ -100,31 +85,34 @@ class Jobs extends Component {
  */
 class Progress extends Component {
   constructor(props) {
-    super(props);
+    super(props)
 
-    this.state = {progress: 0, color: 'blue'};
+    this.state = { progress: 0, color: 'blue' }
 
     const interval = setInterval(() => {
-      if (this.state.progress >= 100)
-        return clearInterval(interval);
+      if (this.state.progress >= 100) return clearInterval(interval)
 
-      this.setState({progress: this.state.progress + 1});
-    }, 50);
+      this.setState({ progress: this.state.progress + 1 })
+    }, 50)
   }
 
   render() {
-    const {progress} = this.state,
-          label = `Progress - ${progress}%`;
+    const { progress } = this.state,
+      label = `Progress - ${progress}%`
 
-    return <progressbar label={label}
-                        onComplete={() => this.setState({color: 'green'})}
-                        class={stylesheet.bordered}
-                        filled={progress}
-                        top="60%"
-                        left="60%"
-                        width="40%"
-                        height="10%"
-                        style={{bar: {bg: this.state.color}}} />;
+    return (
+      <progressbar
+        label={label}
+        onComplete={() => this.setState({ color: 'green' })}
+        class={stylesheet.bordered}
+        filled={progress}
+        top="60%"
+        left="60%"
+        width="40%"
+        height="10%"
+        style={{ bar: { bg: this.state.color } }}
+      />
+    )
   }
 }
 
@@ -134,15 +122,10 @@ class Progress extends Component {
 class Stats extends Component {
   render() {
     return (
-      <box label="Stats"
-           class={stylesheet.bordered}
-           top="70%"
-           left="60%"
-           width="40%"
-           height="31%">
+      <box label="Stats" class={stylesheet.bordered} top="70%" left="60%" width="40%" height="31%">
         Some stats
       </box>
-    );
+    )
   }
 }
 
@@ -152,11 +135,11 @@ class Stats extends Component {
 const screen = blessed.screen({
   autoPadding: true,
   smartCSR: true,
-  title: 'react-blessed dashboard'
-});
+  title: 'react-blessed dashboard',
+})
 
-screen.key(['escape', 'q', 'C-c'], function(ch, key) {
-  return process.exit(0);
-});
+screen.key(['escape', 'q', 'C-c'], function () {
+  return process.exit(0)
+})
 
-render(<Dashboard />, screen);
+render(<Dashboard />, screen)
