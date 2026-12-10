@@ -4,11 +4,11 @@ A Rubik's cube timer for the terminal. It prints a random scramble, times your s
 
 ## Status
 
-Unfinished prototype, last worked on around 2022 and since brought up to current tooling without changing what it does. It's an app you run from a clone, not a package published to npm.
+Unfinished prototype. The app code dates from 2020; the tooling around it was brought up to date in December 2026 without changing what it does. It's an app you run from a clone, not a package published to npm.
 
 ## Requirements
 
-Node 22 or newer. The repo's `.nvmrc` pins Node 24. CI runs 22, 24 and 26, the three LTS lines as of 2026-12-10.
+Node 22.13 or newer (ESLint 10 needs 22.13). The repo's `.nvmrc` pins Node 24. CI runs 22, 24 and 26, the three LTS lines as of 2026-12-10.
 
 ## Install and run
 
@@ -24,12 +24,12 @@ npm start
 ## What you see
 
 ```
-+----------------------------------------------------+
-| scramble                                           |
-+--------+--------------------------------+----------+
-| times  | Timer                          |
-|        |                                |
-|        +--------------------------------+
++------------------------------------------------------+
+| scramble                                             |
++--------+----------------------------------+----------+
+| times  | Timer                            |
+|        |                                  |
+|        +----------------------------------+
 |        |
 +--------+
 ```
@@ -82,7 +82,7 @@ These are left as they are, because the last pass was meant to change tooling an
 - While a solve is running, the Timer box shows a debug JSON dump of its props instead of a running clock. The elapsed time only appears after you stop.
 - The scramble box is labelled "Times", the same as the list.
 - The scramble is generated when the solve starts, so you can't apply it before the clock is running.
-- Stopping a solve before the first 10 ms tick records the number `0`, which the list widget can't render. Nobody presses Space that fast by hand; the tests found it.
+- Stopping a solve before the first 10 ms tick records the number `0`, and the list widget throws an error when it tries to render it. Nobody presses Space that fast by hand; the tests found it.
 
 ## Stack
 
